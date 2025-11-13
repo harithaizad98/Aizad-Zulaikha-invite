@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aizad &amp; Zulaikha — Walimatul Urus</title>
+<style>
+  :root{
+    --navy:#0b2940;
+    --silver:#cfd8dc;
+    --accent:#b8c6cf;
+    --glass: rgba(255,255,255,0.06);
+    --card-radius:14px;
+    --max-width:920px;
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:var(--font-sans);
+    color:var(--silver);
+    background:linear-gradient(180deg,var(--navy) 0%, #07202a 100%);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-y:auto;
+    line-height:1.45;
+  }
+
+  /* subtle songket-like pattern using SVG background */
+  .pattern {
+    background-image:
+      radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 18px 18px, 72px 72px;
+  }
+
+  .container{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:28px;
+  }
+
+  /* Hero */
+  .hero{
+    min-height:64vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.32));
+    pointer-events:none;
+  }
+  .hero-card{
+    position:relative;
+    z-index:2;
+    padding:36px;
+    border-radius:18px;
+    backdrop-filter: blur(4px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 10px 30px rgba(2,6,10,0.6);
+    width:100%;
+    max-width:820px;
+  }
+  .names{
+    font-family:var(--font-serif);
+    font-size:48px;
+    letter-spacing:0.02em;
+    color:var(--silver);
+    margin:0;
+    margin-bottom:8px;
+    transform:translateY(6px);
+  }
+  .subtitle{
+    color:var(--accent);
+    font-size:18px;
+    margin-top:6px;
+    margin-bottom:14px;
+  }
+  .date{
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .btn{
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:10px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    color:var(--silver);
+    border:1px solid rgba(255,255,255,0.06);
+    text-decoration:none;
+    cursor:pointer;
+    font-weight:600;
+    margin:6px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.995);}
+  .btn-primary{
+    background:linear-gradient(90deg, rgba(200,210,220,0.06), rgba(255,255,255,0.02));
+    border:1px solid rgba(200,210,220,0.08);
+    box-shadow: 0 6px 18px rgba(2,6,10,0.4);
+  }
+
+  /* content sections */
+  section{
+    padding:36px 0;
+    border-bottom:1px solid rgba(255,255,255,0.02);
+  }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border-radius:12px;
+    padding:20px;
+    box-shadow: 0 6px 20px rgba(2,6,10,0.35);
+  }
+  .lead{
+    font-size:16px;
+    color:var(--silver);
+    margin-bottom:8px;
+  }
+  .muted{color:rgba(255,255,255,0.6);}
+
+  /* details grid */
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:16px;
+  }
+  @media(min-width:760px){
+    .grid{grid-template-columns: repeat(2,1fr);}
+  }
+
+  /* gallery */
+  .gallery{
+    display:flex;
+    gap:12px;
+    overflow:hidden;
+  }
+  .gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+  }
+
+  /* RSVP form */
+  form.rsvp{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  input, textarea, select{
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.06);
+    background:rgba(255,255,255,0.02);
+    color:var(--silver);
+    outline:none;
+    font-size:15px;
+  }
+  .small{font-size:13px;color:var(--accent);}
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:18px 0 40px;
+    color:rgba(255,255,255,0.6);
+    font-size:13px;
+  }
+
+  /* subtle animations */
+  .fade-up{opacity:0; transform:translateY(10px); transition: all .7s cubic-bezier(.2,.9,.3,1);}
+  .in-view{opacity:1; transform:translateY(0);}
+  .parallax{
+    transform-origin:center;
+    transition: transform 0.4s linear;
+  }
+
+  /* silver chrome underline */
+  .underline{
+    display:inline-block;
+    padding-bottom:6px;
+    border-bottom:3px solid rgba(255,255,255,0.06);
+    box-shadow: 0 2px 0 rgba(200,210,220,0.02) inset;
+  }
+
+  /* small helper */
+  .space{height:8px;}
+</style>
+</head>
+<body class="pattern">
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-card fade-up" id="heroCard">
+      <h1 class="names" id="heroNames">Aizad &amp; Zulaikha</h1>
+      <div class="subtitle">Walimatul Urus</div>
+      <div class="date">17 Januari 2026</div>
+      <div>
+        <button class="btn btn-primary" id="viewInviteBtn" aria-controls="mainContent">Lihat Jemputan</button>
+        <a class="btn" href="#rsvp" id="rsvpLink">Sahkan Kehadiran</a>
+      </div>
+      <p class="muted small" style="margin-top:12px;">Tarikh &amp; masa: 12.00 PM – 4.30 PM | Dewan LPPKN Bertam</p>
+    </div>
+  </header>
+
+  <!-- Main content to scroll to -->
+  <main id="mainContent" style="display:none;">
+    <!-- Kata Aluan -->
+    <section>
+      <div class="card fade-up">
+        <p class="lead">Dengan penuh kesyukuran ke hadrat Ilahi, kami menjemput Dato’/Datin/Tuan/Puan ke majlis perkahwinan anakanda kami…</p>
+        <p class="lead underline" style="font-family:var(--font-serif); font-size:18px; margin-top:6px;">
+          ALLAHYARHAM MOHD HAZMAN BIN HJ AHMAD &amp; HALIZA BINTI HJ ABDUL HALIM
+        </p>
+      </div>
+    </section>
+
+    <!-- Butiran Majlis -->
+    <section>
+      <div class="card fade-up">
+        <div class="grid">
+          <div>
+            <h3 style="margin-top:0;">Butiran Majlis</h3>
+            <p><strong>Tarikh:</strong> Sabtu, 17 Januari 2026</p>
+            <p><strong>Masa:</strong> 12.00 PM – 4.30 PM</p>
+            <p><strong>Lokasi:</strong> Dewan LPPKN Bertam</p>
+            <div style="margin-top:10px;">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Dewan%20LPPKN%20Bertam" target="_blank" rel="noopener">Google Maps</a>
+              <a class="btn" href="https://waze.com/ul?q=Dewan%20LPPKN%20Bertam" target="_blank" rel="noopener">Waze</a>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-top:0;">Atur Cara</h3>
+            <p class="lead">12.00 PM – 4.30 PM</p>
+            <p class="muted">Majlis Walimatul Urus</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section>
+      <div class="card fade-up">
+        <h3 style="margin-top:0;">Galeri</h3>
+        <div class="gallery" id="gallery">
+          <!-- Placeholder images: replace src with your images -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230b2940'/><text x='50%' y='50%' fill='%23cfd8dc' font-size='28' text-anchor='middle' font-family='Arial' dy='.3em'>Gambar 1 - Gantikan</text></svg>" alt="placeholder 1">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230b2940'/><text x='50%' y='50%' fill='%23cfd8dc' font-size='28' text-anchor='middle' font-family='Arial' dy='.3em'>Gambar 2 - Gantikan</text></svg>" alt="placeholder 2">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230b2940'/><text x='50%' y='50%' fill='%23cfd8dc' font-size='28' text-anchor='middle' font-family='Arial' dy='.3em'>Gambar 3 - Gantikan</text></svg>" alt="placeholder 3">
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp">
+      <div class="card fade-up">
+        <h3 style="margin-top:0;">Sahkan Kehadiran</h3>
+        <form class="rsvp" id="rsvpForm" onsubmit="return handleRsvp(event);">
+          <input type="text" id="rsvpName" placeholder="Nama penuh (contoh: Ahmad bin Ali)" required>
+          <input type="number" id="rsvpCount" placeholder="Bilangan tetamu" min="1" max="20" required>
+          <textarea id="rsvpNote" rows="3" placeholder="Catatan / Ucapan (pilihan)"></textarea>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-primary" type="submit">Hantar</button>
+            <div class="small muted" id="rsvpStatus" aria-live="polite"></div>
+          </div>
+          <p class="small muted" style="margin-top:8px;">(RSVP ini disimpan secara tempatan pada peranti anda. Untuk pengesahan rasmi, sila hubungi keluarga.)</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="small muted">Dihasilkan khas untuk <strong>Aizad &amp; Zulaikha</strong> — 2026</div>
+    </footer>
+  </main>
+
+</div>
+
+<!-- Audio element (no src included by default).
+     Replace 'audio/your-music.mp3' with your uploaded music file path if available.
+     The audio will only play when user presses "Lihat Jemputan" (to comply with browser autoplay).
+-->
+<audio id="bgAudio" preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2021/09/01/audio_2a5d5b6e25.mp3" type="audio/mpeg">
+  <!-- No source by default. Replace above comment with an actual source. -->
+</audio>
+
+<script>
+  // Simple intersection observer to animate fade-up elements
+  const ios = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('in-view');
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.fade-up').forEach(el=>ios.observe(el));
+
+  // Parallax slight effect on hero based on scroll
+  const hero = document.getElementById('heroCard');
+  window.addEventListener('scroll', ()=>{
+    const sc = window.scrollY;
+    const t = Math.min(sc / 18, 16);
+    hero.style.transform = `translateY(${t}px) scale(${1 + Math.min(sc/1200,0.018)})`;
+  });
+
+  // Play audio when "Lihat Jemputan" is clicked, and reveal content
+  const viewBtn = document.getElementById('viewInviteBtn');
+  const mainContent = document.getElementById('mainContent');
+  const audio = document.getElementById('bgAudio');
+
+  viewBtn.addEventListener('click', async ()=>{
+    // reveal main content
+    mainContent.style.display = 'block';
+    mainContent.scrollIntoView({behavior:'smooth', block:'start'});
+
+    // Attempt to play audio (user gesture triggered)
+    try {
+      await audio.play();
+    } catch(err){
+      // if no source or playback fails, ignore silently
+      console.warn('Audio playback error (no source or blocked):', err);
+    }
+  });
+
+  // RSVP local save (localStorage as a simple solution)
+  function handleRsvp(e){
+    e.preventDefault();
+    const name = document.getElementById('rsvpName').value.trim();
+    const count = document.getElementById('rsvpCount').value;
+    const note = document.getElementById('rsvpNote').value.trim();
+    const status = document.getElementById('rsvpStatus');
+
+    if(!name || !count){ status.textContent = 'Sila lengkapkan maklumat.'; return false; }
+
+    const existing = JSON.parse(localStorage.getItem('aizad_rsvp') || '[]');
+    existing.push({name, count: Number(count), note, time: new Date().toISOString()});
+    localStorage.setItem('aizad_rsvp', JSON.stringify(existing));
+    status.textContent = 'Terima kasih! RSVP anda telah direkodkan.';
+    // simple visual feedback
+    setTimeout(()=>status.textContent = '', 4000);
+    document.getElementById('rsvpForm').reset();
+    return false;
+  }
+
+  // Accessibility: enable keyboard activation
+  viewBtn.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') viewBtn.click(); });
+
+  // Helper: Replace placeholder images by dropping files on the gallery (client-side)
+  (function enableImageDrop(){
+    const gallery = document.getElementById('gallery');
+    gallery.addEventListener('dragover', (ev)=>{ ev.preventDefault(); gallery.style.opacity=0.85;});
+    gallery.addEventListener('dragleave', ()=>{ gallery.style.opacity=1; });
+    gallery.addEventListener('drop', (ev)=>{
+      ev.preventDefault(); gallery.style.opacity=1;
+      const files = Array.from(ev.dataTransfer.files).slice(0,6);
+      files.forEach((file, i)=>{
+        if(!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (r)=>{
+          // replace corresponding img or append
+          if(gallery.children[i]) gallery.children[i].src = r.target.result;
+          else {
+            const img = document.createElement('img'); img.src = r.target.result; gallery.appendChild(img);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  })();
+
+  // Add to Calendar (generate iCal file and Google Calendar link)
+  function generateCalendarLinks(){
+    const title = encodeURIComponent('Walimatul Urus - Aizad & Zulaikha');
+    const details = encodeURIComponent('Majlis perkahwinan Aizad & Zulaikha — Dewan LPPKN Bertam');
+    const start = '20260117T040000Z'; // 17 Jan 2026 12:00 MYT -> 04:00Z (UTC)
+    const end = '20260117T083000Z';   // 16:30 MYT -> 08:30Z
+    const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&dates=${start}/${end}`;
+    return {gUrl};
+  }
+  // Optionally place calendar link somewhere if needed (kept ready)
+  const cal = generateCalendarLinks();
+  // Example: console.log('Google Calendar event:', cal.gUrl);
+</script>
+</body>
+</html>
